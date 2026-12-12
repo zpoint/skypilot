@@ -2010,8 +2010,8 @@ def test_enable_docker_on_kubernetes(request, yaml_file, case, uses_volumes,
         name, sky.Kubernetes.max_cluster_name_length())
 
     # enable_docker ALL (privileged Docker-in-Docker) may only come from the
-    # API server's own config (the enable_docker validation added on master
-    # refuses it from a task or client config), so the dind cases restart
+    # API server's own config (the enable_docker validation refuses it from
+    # a task or client config), so the dind cases restart
     # the local server with it. BUILD (rootless BuildKit) stays on the task
     # path and needs no server-config change.
     restart_server: List[str] = []
@@ -4012,7 +4012,7 @@ def _render_pending_volume_yaml(name: str) -> str:
 
     The pod stays ContainerCreating with FailedMount events, which is what
     the pending-reason tests assert on. The hostPath volume this template
-    used before is refused by the pod_config validation added on master (a
+    used before is refused by the pod_config validation (a
     task pod_config may not mount host paths), so the mount failure now
     comes from a nonexistent Secret, which stays task-allowed. The secret
     name is unique per run: two runs may share the K8s cluster.
@@ -5407,7 +5407,7 @@ def test_kubernetes_remote_identity_none_refusals():
     """NONE refuses what would need, or hand back, pod credentials: autodown,
     and a pod_config that mounts the token. Dryrun only, so no pods.
 
-    The automount refusal is the pod_config validation added on master: an
+    The automount refusal is the pod_config validation: an
     ``automountServiceAccountToken`` in a client config may only come from
     the API server's own config, so it is refused with or without NONE, and
     under NONE it fires before the NONE-specific refusal.

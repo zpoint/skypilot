@@ -16,7 +16,7 @@ to a ConfigMap, which required ``configmaps: create/update`` on the
 pod's service account.
 
 ``hostNetwork`` is a privilege-escalating field, so the pod_config
-validation on master allows it only from the API server's own config,
+validation allows it only from the API server's own config,
 never from a client config or a task override. Every test here
 restarts the local API server with
 ``kubernetes.pod_config.spec.hostNetwork: true`` for the test's

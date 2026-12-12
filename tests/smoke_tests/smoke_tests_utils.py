@@ -1636,7 +1636,7 @@ def restart_api_server_with_kubernetes_config(
                                 Any]) -> Tuple[str, str, Callable[[], None]]:
     """Restarts the local API server with `kubernetes_fields` in its config.
 
-    The pod_config / enable_docker validation added on master allows
+    The Kubernetes pod_config / enable_docker validation allows
     privilege-escalating fields (``hostNetwork``, privileged
     Docker-in-Docker, ...) only from the API server's own config, so a test
     that needs one of them restarts the local server with it for the
